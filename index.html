@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartKasir Mobile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+}
+
+.app {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f8fafc;
+    padding-bottom: 170px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: white;
+}
+
+.brand {
+    color: #059669;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.store-icon {
+    font-size: 30px;
+    background: #ecfdf5;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+main {
+    padding: 18px;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    background: linear-gradient(120deg, #059669, #14b8a6);
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    margin: 7px 0;
+}
+
+.welcome p,
+.welcome small {
+    font-size: 12px;
+}
+
+.product-count {
+    text-align: center;
+    background: #ffffff30;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.product-count strong {
+    display: block;
+    font-size: 22px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 22px;
+}
+
+.category {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    background: white;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.category.active {
+    background: #059669;
+    color: white;
+    border-color: #059669;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.product-image {
+    height: 100px;
+    display: grid;
+    place-items: center;
+    background: #ecfdf5;
+    border-radius: 12px;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.product-card h3 {
+    font-size: 14px;
+    min-height: 35px;
+}
+
+.product-card p {
+    color: #047857;
+    font-weight: bold;
+    margin-top: 7px;
+}
+
+.product-card small {
+    color: #64748b;
+}
+
+.add-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: #059669;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.cart-section {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #64748b;
+    padding: 20px 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item strong {
+    font-size: 12px;
+}
+
+.qty-control button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: #ecfdf5;
+    cursor: pointer;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 18px;
+    box-shadow: 0 -5px 20px #00000012;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.total-row small {
+    display: block;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.total-row strong {
+    font-size: 16px;
+}
+
+#checkoutButton,
+#newTransactionButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #059669;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#checkoutButton:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+}
+
+.modal-content p,
+.modal-content h3 {
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div>
+        <p class="brand">SMARTKASIR MOBILE</p>
+        <h1>Toko Berkah Jaya</h1>
+        <p class="subtitle">Aplikasi Kasir UMKM</p>
+    </div>
+    <div class="store-icon">🏪</div>
+</header>
+
+<main>
+
+<section class="welcome">
+    <div>
+        <p>Selamat bekerja 👋</p>
+        <h2>Transaksi Baru</h2>
+        <small>Pilih produk untuk memulai transaksi</small>
+    </div>
+    <div class="product-count">
+        <span>PRODUK</span>
+        <strong>6</strong>
+    </div>
+</section>
+
+<input type="search" id="searchInput"
+placeholder="Cari nama produk...">
+
+<section>
+    <h2>Kategori Produk</h2>
+    <div class="categories">
+        <button class="category active" data-category="Semua">Semua</button>
+        <button class="category" data-category="Makanan">Makanan</button>
+        <button class="category" data-category="Minuman">Minuman</button>
+        <button class="category" data-category="Kebutuhan">Kebutuhan</button>
+    </div>
+</section>
+
+<section>
+    <h2>Daftar Produk</h2>
+    <div class="product-grid" id="productList"></div>
+</section>
+
+<section class="cart-section">
+    <h2>🛒 Keranjang Belanja</h2>
+    <div id="cartList">
+        <p class="empty-cart">Keranjang masih kosong.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="total-row">
+        <div>
+            <small>Total item</small>
+            <strong id="totalItems">0 barang</strong>
+        </div>
+        <div>
+            <small>Total harga</small>
+            <strong id="totalPrice">Rp0</strong>
+        </div>
+    </div>
+
+    <button id="checkoutButton" disabled>
+        Bayar Sekarang →
+    </button>
+</footer>
+
+</div>
+
+<div class="modal hidden" id="successModal">
+    <div class="modal-content">
+        <h2>✅ Transaksi Berhasil!</h2>
+        <p id="receiptItems"></p>
+        <div id="receiptDetail"></div>
+        <h3 id="receiptTotal"></h3>
+        <button id="newTransactionButton">
+            Transaksi Baru
+        </button>
+    </div>
+</div>
+
+<script>
+
+// DATA PRODUK
+const products = [
+    {id:1,name:"Keripik Pisang",price:12000,stock:20,category:"Makanan",emoji:"🍌"},
+    {id:2,name:"Kopi Bubuk",price:18000,stock:15,category:"Minuman",emoji:"☕"},
+    {id:3,name:"Sambal Botol",price:15000,stock:12,category:"Makanan",emoji:"🌶️"},
+    {id:4,name:"Madu Murni",price:35000,stock:10,category:"Kebutuhan",emoji:"🍯"},
+    {id:5,name:"Jus Jeruk",price:10000,stock:18,category:"Minuman",emoji:"🍊"},
+    {id:6,name:"Roti Rumahan",price:8000,stock:25,category:"Makanan",emoji:"🍞"}
+];
+
+let cart = [];
+let activeCategory = "Semua";
+
+// FORMAT RUPIAH
+function rupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style:"currency",
+        currency:"IDR",
+        maximumFractionDigits:0
+    }).format(number);
+}
+
+// MENAMPILKAN PRODUK
+function renderProducts() {
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product => {
+        return product.name.toLowerCase().includes(keyword) &&
+        (activeCategory === "Semua" ||
+        product.category === activeCategory);
+    });
+
+    const productList = document.getElementById("productList");
+
+    productList.innerHTML = filtered.map(product => `
+        <div class="product-card">
+            <div class="product-image">${product.emoji}</div>
+            <h3>${product.name}</h3>
+            <small>${product.category}</small>
+            <p>${rupiah(product.price)}</p>
+
+            <div class="product-bottom">
+                <small>Stok: ${product.stock}</small>
+                <button class="add-button"
+                onclick="addToCart(${product.id})">+</button>
+            </div>
+        </div>
+    `).join("");
+
+    if(filtered.length === 0) {
+        productList.innerHTML = "<p>Produk tidak ditemukan.</p>";
+    }
+}
+
+// TAMBAH KE KERANJANG
+function addToCart(id) {
+
+    const product = products.find(item => item.id === id);
+    const item = cart.find(item => item.id === id);
+
+    if(item) {
+        if(item.qty >= product.stock) {
+            alert("Stok tidak mencukupi!");
+            return;
+        }
+        item.qty++;
+    } else {
+        cart.push({...product,qty:1});
+    }
+
+    renderCart();
+}
+
+// UBAH JUMLAH BARANG
+function changeQty(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+    const product = products.find(item => item.id === id);
+
+    if(!item) return;
+
+    if(amount > 0 && item.qty >= product.stock) {
+        alert("Stok tidak mencukupi!");
+        return;
+    }
+
+    item.qty += amount;
+
+    if(item.qty <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    renderCart();
+}
+
+// HITUNG TOTAL ITEM
+function totalItems() {
+    return cart.reduce((total,item) =>
+        total + item.qty, 0);
+}
+
+// HITUNG TOTAL HARGA
+function totalPrice() {
+    return cart.reduce((total,item) =>
+        total + (item.price * item.qty), 0);
+}
+
+// TAMPILKAN KERANJANG
+function renderCart() {
+
+    const cartList = document.getElementById("cartList");
+
+    if(cart.length === 0) {
+        cartList.innerHTML =
+        '<p class="empty-cart">Keranjang masih kosong.</p>';
+    } else {
+
+        cartList.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.emoji} ${item.name}</strong>
+                    <p>${rupiah(item.price * item.qty)}</p>
+                </div>
+
+                <div class="qty-control">
+                    <button onclick="changeQty(${item.id},-1)">−</button>
+                    <strong>${item.qty}</strong>
+                    <button onclick="changeQty(${item.id},1)">+</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    document.getElementById("totalItems").textContent =
+        totalItems() + " barang";
+
+    document.getElementById("totalPrice").textContent =
+        rupiah(totalPrice());
+
+    document.getElementById("checkoutButton").disabled =
+        cart.length === 0;
+}
+
+// PENCARIAN PRODUK
+document.getElementById("searchInput")
+.addEventListener("input",renderProducts);
+
+// FILTER KATEGORI
+document.querySelectorAll(".category").forEach(button => {
+
+    button.addEventListener("click",function() {
+
+        document.querySelectorAll(".category")
+        .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        activeCategory = this.dataset.category;
+
+        renderProducts();
+    });
+
+});
+
+// CHECKOUT
+document.getElementById("checkoutButton")
+.addEventListener("click",function() {
+
+    if(cart.length === 0) return;
+
+    document.getElementById("receiptItems").textContent =
+        "Total item: " + totalItems() + " barang";
+
+    document.getElementById("receiptDetail").innerHTML =
+        cart.map(item => `
+            <p>${item.name} x ${item.qty} = ${rupiah(item.price * item.qty)}</p>
+        `).join("");
+
+    document.getElementById("receiptTotal").textContent =
+        "Total: " + rupiah(totalPrice());
+
+    document.getElementById("successModal")
+    .classList.remove("hidden");
+
+    // Kurangi stok setelah transaksi berhasil
+    cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        product.stock -= item.qty;
+    });
+
+    renderProducts();
+});
+
+// TRANSAKSI BARU
+document.getElementById("newTransactionButton")
+.addEventListener("click",function() {
+
+    cart = [];
+
+    renderCart();
+
+    document.getElementById("successModal")
+    .classList.add("hidden");
+
+});
+
+// JALANKAN APLIKASI
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
